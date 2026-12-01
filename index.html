@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Card Tracker</title>
+  <meta name="description" content="Track your Pokémon TCG cards, sets, binders and prices.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="topwrap">
+    <header class="top">
+      <a class="brand" href="#/collection"><img src="assets/logo.svg" alt="" width="28" height="28"><span>Card Tracker</span></a>
+      <nav class="nav" id="nav">
+        <a href="#/search" data-page="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span></a>
+        <a href="#/sets" data-page="sets"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="15" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/></svg><span>Sets</span></a>
+        <a href="#/collection" data-page="collection"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="12" height="16" rx="2"/><path d="M8 21h10a2 2 0 0 0 2-2V7"/></svg><span>Collection</span></a>
+        <a href="#/binders" data-page="binders"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M5 7H3m2 5H3m2 5H3M9 3v18"/></svg><span>Binders</span></a>
+      </nav>
+    </header>
+    <div id="ticker" class="ticker" aria-label="Price ticker" hidden></div>
+  </div>
+  <main id="main"></main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>

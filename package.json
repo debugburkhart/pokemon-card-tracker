@@ -1,0 +1,6 @@
+{
+  "name": "pokemon-card-tracker",
+  "private": true,
+  "type": "module",
+  "description": "Static GitHub Pages site; the only Node code is scripts/prices.mjs, run by the Price history workflow. No dependencies."
+}
