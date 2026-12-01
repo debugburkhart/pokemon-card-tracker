@@ -1,0 +1,42 @@
+name: Price history
+
+on:
+  schedule:
+    - cron: '30 21 * * *'   # daily; TCGCSV publishes each day's prices around 20:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: prices
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Make sure 7-Zip is installed
+        run: command -v 7z || (sudo apt-get update && sudo apt-get install -y p7zip-full)
+      - name: Add new days of prices
+        id: run
+        run: node scripts/prices.mjs
+      - name: Save data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Price history through ${{ steps.run.outputs.last }}"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 10; done
+      - name: Keep going (first fill of past prices)
+        if: steps.run.outputs.more == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run prices.yml --ref ${{ github.ref_name }}
